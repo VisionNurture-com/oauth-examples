@@ -1,0 +1,48 @@
+server:
+  port: 8095
+  servlet:
+    session:
+      cookie:
+        # Distinct session cookie name. On localhost the authorization server (:9000), the notes
+        # resource server (:8080) and this agent (:8095) all share host 127.0.0.1, and cookies ignore
+        # the port — a default JSESSIONID from another app would clobber the agent's, losing the saved
+        # authorization request on callback. Same local-demo safeguard as memo-portal.
+        name: MEMO_AGENT_SESSION
+
+spring:
+  application:
+    name: agent
+  security:
+    oauth2:
+      client:
+        provider:
+          spring-auth-server:
+            # memo-agent points at the Memo authorization server; Spring fetches the
+            # authorization / token / JWKS / userinfo endpoints from its discovery document.
+            issuer-uri: http://127.0.0.1:9000
+        registration:
+          memo-agent:
+            provider: spring-auth-server
+            client-id: memo-agent
+            # Confidential agent: it can safely hold a secret. SG-20: fictional dev secret only.
+            client-secret: memo-agent-secret
+            authorization-grant-type: authorization_code
+            # Least privilege: the agent only reads notes (openid for the user identity).
+            scope:
+              - openid
+              - notes.read
+
+memo:
+  # The notes resource server the agent calls, and the RFC 8707 resource it binds its token to
+  # (must match the resource-server's memo.resource-uri).
+  resource-uri: http://127.0.0.1:8080
+
+logging:
+  level:
+    org.springframework.security: INFO
+
+# Memo world (SG-20: fictional sample data only)
+# - Authorization Server issuer: http://127.0.0.1:9000
+# - memo-agent redirect (Spring default): http://127.0.0.1:8095/login/oauth2/code/memo-agent
+# - Notes API (MCP server / resource server): http://127.0.0.1:8080
+# - Sign in with alice / bob (@example.com), password: password

@@ -1,0 +1,77 @@
+{
+  "realm": "memo",
+  "enabled": true,
+  "displayName": "Memo",
+  "sslRequired": "none",
+  "clientScopes": [
+    {
+      "name": "notes.read",
+      "description": "Read Memo notes",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "notes.write",
+      "description": "Create and update Memo notes",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "memo-verify",
+      "name": "Memo verification harness (CI)",
+      "description": "Confidential client used by the article-014 integration test to mint real Keycloak JWTs headlessly (client-credentials). Not part of the Memo cast.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "memo-verify-secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "defaultClientScopes": [],
+      "optionalClientScopes": ["notes.read", "notes.write"]
+    },
+    {
+      "clientId": "memo-web",
+      "name": "Memo web (Next.js SPA)",
+      "description": "Public client for the browser login (authorization code + PKCE). Shown in the article; the CI test does not drive a browser.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:3000/callback"],
+      "webOrigins": ["http://127.0.0.1:3000"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [],
+      "optionalClientScopes": ["notes.read", "notes.write"]
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "alice@example.com",
+      "firstName": "Alice",
+      "lastName": "Example",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "alice-password",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

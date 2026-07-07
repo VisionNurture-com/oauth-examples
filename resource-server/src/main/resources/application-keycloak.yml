@@ -1,0 +1,17 @@
+# Article 014 — resource-server pointed at a real IdP (Keycloak / AWS Cognito).
+#
+# The only IdP-specific setting is the issuer. Point it at a realm on your own Keycloak:
+#   issuer-uri: http://localhost:8081/realms/memo
+# ...or at an AWS Cognito user pool (same shape, different host):
+#   issuer-uri: https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_XXXXXXXXX
+#
+# Spring Boot reads {issuer-uri}/.well-known/openid-configuration to discover the JWKS endpoint and
+# validate tokens (signature + expiry + issuer). The integration test overrides this value with the
+# throwaway Keycloak container's URL via @DynamicPropertySource, so the placeholder below is only a
+# default for running the app by hand.
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/memo

@@ -1,0 +1,45 @@
+server:
+  port: 8090
+  servlet:
+    session:
+      cookie:
+        # Distinct session cookie name. On localhost the authorization server (:9000) and
+        # this client (:8090) share host 127.0.0.1, and cookies ignore the port — a default
+        # JSESSIONID from the AS would clobber the client's, losing the saved authorization
+        # request on callback. In production the apps live on different domains, so this is a
+        # local-demo safeguard.
+        name: MEMO_PORTAL_SESSION
+
+spring:
+  application:
+    name: client-spring
+  security:
+    oauth2:
+      client:
+        provider:
+          spring-auth-server:
+            # One line points memo-portal at the Memo authorization server. Spring fetches
+            # the authorization / token / JWKS / userinfo endpoints from its discovery document.
+            issuer-uri: http://127.0.0.1:9000
+        registration:
+          memo-portal:
+            provider: spring-auth-server
+            client-id: memo-portal
+            # Server-side confidential client: it can safely hold a secret (unlike the
+            # public SPA memo-web in article 008). SG-20: fictional dev secret only.
+            client-secret: memo-portal-secret
+            authorization-grant-type: authorization_code
+            scope:
+              - openid
+              - profile
+              - notes.read
+              - notes.write
+
+logging:
+  level:
+    org.springframework.security: INFO
+
+# Memo world (SG-20: fictional sample data only)
+# - Authorization Server issuer: http://127.0.0.1:9000 (shared with memo-web -> SSO)
+# - memo-portal redirect (Spring default): http://127.0.0.1:8090/login/oauth2/code/memo-portal
+# - Sign in with alice / bob (@example.com), password: password

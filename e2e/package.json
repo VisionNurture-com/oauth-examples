@@ -1,0 +1,12 @@
+{
+  "name": "memo-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "End-to-end happy-path for the Memo OAuth flow (auth-server + resource-server + client-next)",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1"
+  }
+}

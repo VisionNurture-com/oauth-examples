@@ -1,0 +1,27 @@
+# memo-batch (article 015) — a headless background job, not a web server.
+spring:
+  application:
+    name: memo-batch
+  main:
+    web-application-type: none
+  security:
+    oauth2:
+      client:
+        registration:
+          memo-batch:
+            provider: memo-auth-server
+            client-id: memo-batch
+            # SG-20: fictional dev secret only. In production this comes from a secret store
+            # (environment variable / Vault / AWS Secrets Manager), never the source tree.
+            client-secret: memo-batch-secret
+            authorization-grant-type: client_credentials
+            scope: notes.read
+        provider:
+          memo-auth-server:
+            # Spring Authorization Server token endpoint (article 007+). No authorize/redirect
+            # URI is needed: client credentials talks only to the token endpoint.
+            token-uri: http://127.0.0.1:9000/oauth2/token
+
+# Memo notes API (resource-server, article 009).
+memo:
+  api-base: http://127.0.0.1:8080

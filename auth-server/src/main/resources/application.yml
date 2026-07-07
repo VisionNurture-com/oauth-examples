@@ -1,0 +1,15 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: auth-server
+
+logging:
+  level:
+    org.springframework.security: INFO
+
+# Memo world (SG-20: fictional sample data only)
+# - Authorization Server issuer: http://127.0.0.1:9000
+# - memo-web (public client, PKCE required) redirect: http://127.0.0.1:3000/callback
+# - Sample users: alice / bob (@example.com)

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8"/>
+	<title>Memo Portal</title>
+</head>
+<body>
+	<h1>Memo Portal</h1>
+	<p data-testid="portal-signed-in">Signed in as <span th:text="${username}">user</span></p>
+	<form th:action="@{/logout}" method="post">
+		<button type="submit" data-testid="portal-logout">Sign out</button>
+	</form>
+</body>
+</html>

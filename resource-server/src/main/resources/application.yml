@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: resource-server
+
+# Article 012 — this resource server accepts both JWT and opaque access tokens, so the token
+# validation is wired manually in SecurityConfig (not via spring.security.oauth2.resourceserver.*).
+# Keeping these under a custom "memo" prefix stops Spring Boot's autoconfiguration from building a
+# second, conflicting JwtDecoder.
+memo:
+  # Article 018 — this resource server IS an MCP server (an OAuth 2.1 resource server). Its canonical
+  # URI is the audience that RFC 8707-bound tokens must carry (aud) and the "resource" value published
+  # in the RFC 9728 Protected Resource Metadata document. The authorization server that issues tokens
+  # for it is advertised there too.
+  resource-uri: http://127.0.0.1:8080
+  authorization-server: http://127.0.0.1:9000
+  # Lazy JWKS lookup for local JWT validation (no eager fetch at startup, so tests boot without
+  # the auth-server running; e2e validates real token signatures).
+  jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
+  # Introspection endpoint for opaque tokens, plus the client credentials used to call it.
+  # SG-20: fictional dev secret only.
+  introspection-uri: http://127.0.0.1:9000/oauth2/introspect
+  introspection-client-id: memo-portal
+  introspection-client-secret: memo-portal-secret
+
+logging:
+  level:
+    org.springframework.security: INFO

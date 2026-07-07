@@ -1,0 +1,32 @@
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+hs_err_pid*
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.npm/
+
+# Playwright
+playwright-report/
+test-results/
+/e2e/.cache/
+
+# Env / secrets (SG-20: no real secrets committed)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

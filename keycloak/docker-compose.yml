@@ -1,0 +1,24 @@
+# Article 014 — run a real Keycloak locally and import the Memo realm.
+#
+#   docker compose -f keycloak/docker-compose.yml up
+#
+# Then the admin console is at http://localhost:8081 (admin / admin) and the Memo realm's OpenID
+# discovery document is at:
+#   http://localhost:8081/realms/memo/.well-known/openid-configuration
+#
+# Point the resource-server at it with the keycloak profile:
+#   cd resource-server && SPRING_PROFILES_ACTIVE=keycloak ./mvnw spring-boot:run
+#
+# CI does not use this compose file — the integration test starts its own throwaway Keycloak via
+# Testcontainers. This file is for local exploration and matches what the article walks through.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6.3
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./memo-realm.json:/opt/keycloak/data/import/memo-realm.json:ro
