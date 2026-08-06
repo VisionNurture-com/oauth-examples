@@ -55,3 +55,7 @@ docker compose -f keycloak/docker-compose.yml up -d   # http://localhost:8081 (a
 ```
 
 CI (`.github/workflows/ci.yml`) runs the same on `ubuntu-latest`; a green run is the hard gate for the corresponding code articles.
+
+## License
+
+MIT (see [LICENSE](LICENSE)). Free to use for learning and commercial work alike.
